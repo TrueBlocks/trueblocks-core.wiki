@@ -11,3 +11,5 @@ then this command:
 export TB_CHUNKS_PINFIRSTBLOCK=
 echo no | chifra chunks manifest --chain sepolia --pin --remote --rewrite
 ```
+
+Then publish the hashes to the Unchained Index using EtherScan
