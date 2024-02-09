@@ -2,8 +2,11 @@ An attempt to capture the process for first pinning (and thereby creating the ma
 
 ### Pinning the Unchained Index to IPFS and updating the manifest
 
-   - [ ] a
-   - [ ] a
+   - [ ] Update the index to the latest block
+         - Either `chifra scrape`, or
+         - Copy the index from the source machine
+   - [ ] Export an environment variable to make sure the pinning starts at a reasonable place
+         - `chifra chunks index --remote` will show you the last know block chunk on the smart contract
    - [ ] a
 
 ### Publishing the manifest to the smart contract
@@ -11,7 +14,7 @@ An attempt to capture the process for first pinning (and thereby creating the ma
    - [ ] a
    - [ ] a
 
-### Use this command:
+### Command for pinning to IPFS and updating the manifest.json
 
 ```
 export TB_CHUNKS_PINFIRSTBLOCK=4500000 # or whatever
