@@ -11,22 +11,16 @@ An attempt to capture the process for first pinning (and thereby creating the ma
       - `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock`
       - **Note:** it's okay to lower `$lastBlock` a few blocks to start a little bit earlier to avoid off-by-one. $lastBlock will snap back to the start of the previous chunk if you do so.
       - `chifra chunks index --check` (do not proceed if it doesn't pass)
+   - [ ] Pin the new chunks, but don't re-write the `manifest.json`
       - Turn on local IPFS daemon
       - `echo no | chifra chunks manifest --chain sepolia --pin --remote --sleep 1 --deep`
-   - [ ] a 
-
-### Publishing the manifest to the smart contract
-   - [ ] a
-   - [ ] a
-   - [ ] a
-
-### Command for pinning to IPFS and updating the manifest.json
-
-then this command:
-
-```
-export TB_CHUNKS_PINFIRSTBLOCK=
-echo no | chifra chunks manifest --chain sepolia --pin --remote --rewrite
-```
-
-Then publish the hashes to the Unchained Index using EtherScan
+      - This last command will pin all the chunks after `$lastBlock` to both local IPFS daemon and Pinata (if local is running), but it will not rewrite the manifest.json file in the `unchained` folder. It write the manifest.json to the local folder.
+      - check the manifest. It should be good before proceeding.
+   - [ ] At this point, all pins should be both local in IPFS and remote at Pinata. Now we re-write the local manifest
+      - `chifra chunks manifest` should report old latest manifest record
+      - `chifra chunks manifest --remote` should report the same lastBlock
+      - `export TB_CHUNKS_PINFIRSTBLOCK= # start at block zero?`
+      - `echo no | chifra chunks manifest --chain sepolia --pin --remote --rewrite`
+      - `chifra chunks manifest` should report new latest manifest record
+      - Publish to the smart contract
+      - `chifra chunks manifest --remote` should report the same lastBlock
