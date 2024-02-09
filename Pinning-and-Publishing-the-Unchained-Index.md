@@ -2,12 +2,12 @@ An attempt to capture the process for first pinning (and thereby creating the ma
 
 ### Pinning the Unchained Index to IPFS and updating the manifest
 
-   - [ ] Update the index to the latest block
-         - Either `chifra scrape`, or
-         - Copy the index from the source machine
-   - [ ] Export an environment variable to make sure the pinning starts at a reasonable place
-         - `chifra chunks index --remote` will show you the last know block chunk on the smart contract
-   - [ ] a
+   - [ ] Update the index to the latest block 
+         - Either `chifra scrape`, or 
+         - Copy the index from the source machine 
+   - [ ] Export an environment variable to make sure the pinning starts at a reasonable place 
+         - `chifra chunks index --remote` will show you the last know block chunk on the smart contract 
+   - [ ] a 
 
 ### Publishing the manifest to the smart contract
    - [ ] a
