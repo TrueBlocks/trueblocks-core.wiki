@@ -6,7 +6,8 @@ An attempt to capture the process for first pinning (and thereby creating the ma
       - Either `chifra scrape`, or 
       - Copy the index from the source machine (`get_index`) 
    - [ ] Optionally, export an env var so the pinning starts where you want it. Starts at zero otherwise.
-      - `chifra chunks manifest` will show you the last known chunk in the manifest ($lastBlock)
+      - `chifra chunks manifest` will show you the last known chunk in the manifest (`$lastBlock`)
+      - subtract a few blocks from the `$lastBlock`. `lastBlock -= 10` for example.
       - `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock`
       - **Note:** it's okay to lower `$lastBlock` a few blocks to start a little bit earlier to avoid off-by-one. $lastBlock will snap back to the start of the previous chunk if you do so. 
    - [ ] a 
