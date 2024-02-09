@@ -9,7 +9,8 @@ An attempt to capture the process for first pinning (and thereby creating the ma
       - `chifra chunks manifest` will show you the last known chunk in the manifest (`$lastBlock`)
       - subtract a few blocks from the `$lastBlock`. `lastBlock -= 10` for example.
       - `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock`
-      - **Note:** it's okay to lower `$lastBlock` a few blocks to start a little bit earlier to avoid off-by-one. $lastBlock will snap back to the start of the previous chunk if you do so. 
+      - **Note:** it's okay to lower `$lastBlock` a few blocks to start a little bit earlier to avoid off-by-one. $lastBlock will snap back to the start of the previous chunk if you do so.
+      - `echo no | chifra chunks manifest --chain sepolia --pin --remote --sleep 1 --deep`
    - [ ] a 
 
 ### Publishing the manifest to the smart contract
@@ -18,11 +19,6 @@ An attempt to capture the process for first pinning (and thereby creating the ma
    - [ ] a
 
 ### Command for pinning to IPFS and updating the manifest.json
-
-```
-export TB_CHUNKS_PINFIRSTBLOCK=4500000 # or whatever
-echo no | chifra chunks manifest --chain sepolia --pin --remote --sleep 1 --deep
-```
 
 then this command:
 
