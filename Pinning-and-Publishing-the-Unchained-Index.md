@@ -5,7 +5,7 @@ An attempt to capture the process for first pinning (and thereby creating the ma
    - [ ] Update the index to the latest block 
       - Either `chifra scrape`, or 
       - Copy the index from the source machine (`get_index`) 
-   - [ ] Export an environment variable to make sure the pinning starts at a reasonable place 
+   - [ ] Optionally, export an env var so the pinning starts where you want it. Starts at zero otherwise.
       - `chifra chunks index --remote` will show you the last know block chunk on the smart contract ($lastBlock)
       - `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock  
    - [ ] a 
