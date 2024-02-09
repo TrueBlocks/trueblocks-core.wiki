@@ -21,6 +21,6 @@ An attempt to capture the process for first pinning (and thereby creating the ma
       - `chifra chunks manifest --remote` should report the same lastBlock
       - `export TB_CHUNKS_PINFIRSTBLOCK= # start at block zero?`
       - `echo no | chifra chunks manifest --chain sepolia --pin --remote --rewrite`
+      - Publish to the smart contract (do this before running `--remote` -- it will overwrite otherwise.
       - `chifra chunks manifest` should report new latest manifest record
-      - Publish to the smart contract
       - `chifra chunks manifest --remote` should report the same lastBlock
