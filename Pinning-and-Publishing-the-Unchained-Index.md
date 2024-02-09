@@ -11,6 +11,7 @@ An attempt to capture the process for first pinning (and thereby creating the ma
       - `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock`
       - **Note:** it's okay to lower `$lastBlock` a few blocks to start a little bit earlier to avoid off-by-one. $lastBlock will snap back to the start of the previous chunk if you do so.
       - `chifra chunks index --check` (do not proceed if it doesn't pass)
+      - Turn on local IPFS daemon
       - `echo no | chifra chunks manifest --chain sepolia --pin --remote --sleep 1 --deep`
    - [ ] a 
 
