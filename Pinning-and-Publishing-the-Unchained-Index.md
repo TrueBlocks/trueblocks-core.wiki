@@ -7,7 +7,8 @@ An attempt to capture the process for first pinning (and thereby creating the ma
       - Copy the index from the source machine (`get_index`) 
    - [ ] Optionally, export an env var so the pinning starts where you want it. Starts at zero otherwise.
       - `chifra chunks manifest` will show you the last known chunk in the manifest ($lastBlock)
-      - `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock`  
+      - `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock`
+      - **Note:** it's okay to lower `$lastBlock` a few blocks to start a little bit earlier to avoid off-by-one.  
    - [ ] a 
 
 ### Publishing the manifest to the smart contract
