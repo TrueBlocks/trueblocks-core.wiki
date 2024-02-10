@@ -10,27 +10,26 @@
 - Run `chifra scrape`, or
 - Copy the index from another machine (using `get_index`, for example)
 
-### - Optionally, export an env var so the pinning starts where you want it. Starts at zero otherwise.
-
-- `chifra chunks manifest` will show you the last known chunk in the manifest (`$lastBlock`)
-- subtract a few blocks from the `$lastBlock`. `lastBlock -= 10` for example.
-- `export TB_CHUNKS_PINFIRSTBLOCK=$lastBlock`
-- **Note:** it's okay to lower `$lastBlock` a few blocks to start a little bit earlier to avoid off-by-one. $lastBlock will snap back to the start of the previous chunk if you do so.
-- `chifra chunks index --check` (do not proceed if it doesn't pass)
-
 ### Pin the chunks to both IPFS and Pinata
 
-- Turn on local IPFS daemon
-- `echo no | chifra chunks manifest --chain sepolia --pin --remote --sleep 1 --deep`
-- This last command will pin all the chunks after `$lastBlock` to both local IPFS daemon and Pinata (if local is running), but it will not rewrite the manifest.json file in the `unchained` folder. It write the manifest.json to the local folder.
-- check the manifest. It should be good before proceeding.
+- Start the IPFSs daemon in one window. Work in another.
+- Run `chifra chunks manifest`. This will show the `$lastIndexBlock` found in the manifest.
+- Subtract a few blocks (to avoid off-by-one) `$lastIndexBlock -= 10`.
+- **Note:** `$lastIndexBlock` will snap back to the start of the previous chunk.
+- Run `chifra chunks index --check` until everything passes (do not proceed otherwise).
+- Run `echo no | TB_CHUNKS_PINFIRSTBLOCK=$lastIndexBlock chifra chunks manifest --chain <chain> --pin --remote --sleep 1 --deep`.
+  - The `echo no` disables the check that would happen otherwise.
+  - `--deep` causes each chunk to be pinned. Without `--deep`, only the manifest and timestamps are pinned.
+  - Without `--remote`, the chunks will only be pinned to the local IPFS daemon. `--sleep` is required to avoid rate limiting.
+- The above will write the new manifest to a temporary folder. Check it against the existing manifest.
+- Check the manifest. Do not proceed unless it's accurate.
 
 ### Update the `manifest.json` file
 
-- `chifra chunks manifest` should report old latest manifest record
-- `chifra chunks manifest --remote` should report the same lastBlock
-- `export TB_CHUNKS_PINFIRSTBLOCK= # start at block zero?`
-- `echo no | chifra chunks manifest --chain sepolia --pin --remote --rewrite` # note that without --deep this just pins manifest and timestamps, so setting to zero is okay
+- Run `chifra chunks manifest`. This should report the old latest manifest record (`$lastIndexBlock`).
+- Run `chifra chunks manifest --remote`. This should report the same `$lastIndexBlock` from the smart contract.
+- Run `echo no | TB_CHUNKS_PINFIRSTBLOCK= chifra chunks manifest --chain <chain> --pin --remote --rewrite`.
+- **Note:** We do not include `--deep` here, so it only takes a few seconds. That's why we can start at zero.
 
 ### Publish the `manifest.json` to the smart contract
 
