@@ -30,9 +30,13 @@
 - Run `chifra chunks manifest --remote`. This should report the same `$lastIndexBlock` from the smart contract.
 - Run `echo no | TB_CHUNKS_PINFIRSTBLOCK= chifra chunks manifest --chain <chain> --pin --remote --rewrite`.
 - **Note:** We do not include `--deep` here, so it only takes a few seconds. That's why we can start at zero.
+- The above will overwrite the manifest in the `unchained` index folder. Check it against the previous manifest.
+- Check that both the manifest and the ts.bin files are pinned. The CIDs will be shown on the console.
 
 ### Publish the `manifest.json` to the smart contract
 
-- do this before running `--remote` -- it will overwrite otherwise.
-- `chifra chunks manifest` should report new latest manifest record
-- `chifra chunks manifest --remote` should report the same lastBlock
+- Run `chifra chunks manifest`. It should report new `$lastIndexBlock`.
+- Run `chifra chunks manifest --remote`. It should report the previous `$lastIndexBlock`.
+- Publish to the smart contract with `chifra chunks manifest --chain <chain> --publish`. (Doesn't work - do it by hand.)
+- **Note:** The `--publish` flag is not yet implemented. Do it by hand.
+- Check everything: `chifra init all --chain <chain>`, then `chifra chunks index --check`.
