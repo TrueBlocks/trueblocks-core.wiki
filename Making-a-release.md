@@ -1,5 +1,3 @@
-# Making a new release
-
 Copy this code of this page into an issue to get checkboxes.
 
 ## Prepare
