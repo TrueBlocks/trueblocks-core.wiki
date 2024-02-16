@@ -1,9 +1,9 @@
 ### Table of Contents
 
-- Update the index to the latest block
-- Pin the chunks to both IPFS and Pinata
-- Update the `manifest.json` file
-- Publish the `manifest.json` to the smart contract
+- [Update the index to the latest block](#update-the-index-to-the-latest-block)
+- [Pin the chunks to both IPFS and Pinata](#pin-the-chunks-to-both-ipfs-and-pinata)
+- [Update the `manifest.json` file](#update-the-manifestjson-file)
+- [Publish the `manifest.json` to the smart contract](#publish-the-manifestjson-to-the-smart-contract)
 
 ### Update the index to the latest block
 
