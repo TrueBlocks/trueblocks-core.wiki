@@ -1,4 +1,4 @@
-### Tasks
+### Table of Contents
 
 - Update the index to the latest block
 - Pin the chunks to both IPFS and Pinata
