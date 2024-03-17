@@ -13,7 +13,7 @@
 ### Pin the chunks to both IPFS and Pinata
 
 - Start the IPFSs daemon in one window. Work in another.
-- Run `chifra chunks manifest`. This will show the `$lastIndexBlock` found in the manifest.
+- Run `chifra chunks manifest | cut -f1 | cut -f2 -d'-'`. This will show the `$lastIndexBlock` found in the manifest.
 - Subtract a few blocks (to avoid off-by-one) `$lastIndexBlock -= 10`.
 - **Note:** `$lastIndexBlock` will snap back to the start of the previous chunk.
 - Run `chifra chunks index --check` until everything passes (do not proceed otherwise).
