@@ -12,12 +12,12 @@
 
 ### Pin the chunks to both IPFS and Pinata
 
-- [x] Start the IPFSs daemon in one window. Work in another.
-- [x] Run `chifra chunks manifest | cut -f1 | cut -f2 -d'-'`. This will show the `$lastIndexBlock` found in the manifest.
-- [x] Subtract a few blocks (to avoid off-by-one) `$lastIndexBlock -= 10`.
-- [x] **Note:** `$lastIndexBlock` will snap back to the start of the previous chunk.
-- [x] Run `chifra chunks index --check` until everything passes (do not proceed otherwise).
-- [x] Run `echo no | TB_CHUNKS_PINFIRSTBLOCK=$lastIndexBlock chifra chunks manifest --chain <chain> --pin --remote --sleep 1 --deep`.
+- [ ] Start the IPFSs daemon in one window. Work in another.
+- [ ] Run `chifra chunks manifest | cut -f1 | cut -f2 -d'-'`. This will show the `$lastIndexBlock` found in the manifest.
+- [ ] Subtract a few blocks (to avoid off-by-one) `$lastIndexBlock -= 10`.
+- [ ] **Note:** `$lastIndexBlock` will snap back to the start of the previous chunk.
+- [ ] Run `chifra chunks index --check` until everything passes (do not proceed otherwise).
+- [ ] Run `echo no | TB_CHUNKS_PINFIRSTBLOCK=$lastIndexBlock chifra chunks manifest --chain <chain> --pin --remote --sleep 1 --deep`.
   - The `echo no` disables the check that would happen otherwise.
   - `--deep` causes each chunk to be pinned. Without `--deep`, only the manifest and timestamps are pinned.
   - Without `--remote`, the chunks will only be pinned to the local IPFS daemon. `--sleep` is required to avoid rate limiting.
