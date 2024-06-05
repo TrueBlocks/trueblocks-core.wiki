@@ -11,12 +11,13 @@ Copy this code of this page into an issue to get checkboxes.
 - [x] Make a PR against `develop` -- make sure all remote tests pass
 - [x] update CHANGES.md and (if needed) MIGRATION.md
 - [x] Choose a **Short Name** for the release from here: https://github.com/TrueBlocks/trueblocks-manage/issues/85
+  - v3.0.0-release Greene - GoLang SDK Alpha
 
 ## Core
 
-- [ ] Merge the PR into the develop branch
-- [ ] Create a PR from develop to master - wait until tests pass
-- [ ] Merge develop into master
+- [x] Merge the PR into the `develop` branch
+- [x] Create a PR from `develop` to `master` - make sure all tests pass
+- [ ] Merge `develop` into `master`
 - [ ] Tag the new master (see "Tagging" below)
 - [ ] Check GitHub to see that develop is up to date with master
 - [ ] Remove any un-needed branches
