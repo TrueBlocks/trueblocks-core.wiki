@@ -19,8 +19,9 @@ Copy this code of this page into an issue to get checkboxes.
 - [x] Create a PR from `develop` to `master` - make sure all tests pass
 - [ ] Merge `develop` into `master`
 - [ ] Make sure docker version builds with the new master branch
-- [ ] Tag the new master (see "Tagging" below)
+- [ ] Tag the new master (see "Tagging" below). This will cause the docker version to publish to DockerHub.
 - [ ] Check GitHub to see that develop is up to date with master
+- [ ] Check that docker hub built. Update the scripts in docker/scripts that need to reference new version.
 - [ ] Remove any un-needed branches
 
 ## Make a release (use Release Name - Short Name for title)
