@@ -10,7 +10,7 @@ Copy this code of this page into an issue to get checkboxes.
 - [x] Rerun all tests locally until they pass
 - [x] Make a PR against `develop` -- make sure all remote tests pass
 - [x] update CHANGES.md and (if needed) MIGRATION.md
-- [x] Choose a *Short Name* for the release from here: https://github.com/TrueBlocks/trueblocks-manage/issues/85
+- [x] Choose a **Short Name** for the release from here: https://github.com/TrueBlocks/trueblocks-manage/issues/85
 
 ## Core
 
