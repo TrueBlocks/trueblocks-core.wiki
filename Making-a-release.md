@@ -18,6 +18,7 @@ Copy this code of this page into an issue to get checkboxes.
 - [x] Merge the PR into the `develop` branch
 - [x] Create a PR from `develop` to `master` - make sure all tests pass
 - [ ] Merge `develop` into `master`
+- [ ] Make sure docker version builds with the new master branch
 - [ ] Tag the new master (see "Tagging" below)
 - [ ] Check GitHub to see that develop is up to date with master
 - [ ] Remove any un-needed branches
