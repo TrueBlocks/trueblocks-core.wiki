@@ -16,15 +16,15 @@ Copy this code of this page into an issue to get checkboxes.
 ## Core
 
 - [x] Merge the PR into the `develop` branch
-- [ ] In `tests` repo, make a `main` branch and then `git merge develop`.
-- [ ] reference `main` tests repo in `develop` branch.
+- [x] In `tests` repo, make a `main` branch and then `git merge develop`.
+- [x] reference `main` tests repo in `develop` branch.
 - [x] Create a PR from `develop` to `master` - make sure all tests pass
-- [ ] Merge `develop` into `master`
-- [ ] Make sure docker version builds with the new master branch
-- [ ] Tag the new master (see "Tagging" below). This will cause the docker version to publish to DockerHub.
-- [ ] Check GitHub to see that develop is up to date with master
-- [ ] Check that docker hub built. Update the scripts in docker/scripts that need to reference new version.
-- [ ] Remove any un-needed branches
+- [x] Merge `develop` into `master`
+- [===> did not work] Make sure docker version builds with the new master branch
+- [x] Tag the new master (see "Tagging" below). This will cause the docker version to publish to DockerHub.
+- [x] Check GitHub to see that develop is up to date with master
+- [===> did not work] Check that docker hub built. Update the scripts in docker/scripts that need to reference new version.
+- [x] Remove any un-needed branches
 
 ## Make a release (use Release Name - Short Name for title)
 
