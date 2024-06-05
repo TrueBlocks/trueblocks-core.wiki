@@ -3,13 +3,14 @@ Copy this code of this page into an issue to get checkboxes.
 ## Prepare
 
 - [x] Review and close as many open bugs as possible
+- [x] Review and resolve as many TODO list items as possible.
+- [x] Consider upgrading Go version (search for `Go Version`)
 - [x] Update VERSION file
-- [x] Consider upgrading GoLang version (search for `Go Version`)
 - [x] Run `../scripts/go-work-sync.sh` and `../scripts/go-mod-tidy.sh`
 - [x] Rerun all tests locally until they pass
-- [x] Push to a PR from develop (use --force) until it passes remote tests
-- [x] update CHANGES.md and (if needed) MIGRATION.md (choose a Short Name)
-- [x] review TODO list items
+- [x] Make a PR against `develop` -- make sure all remote tests pass
+- [x] update CHANGES.md and (if needed) MIGRATION.md
+- [x] Choose a *Short Name* for the release from here: https://github.com/TrueBlocks/trueblocks-manage/issues/85
 
 ## Core
 
