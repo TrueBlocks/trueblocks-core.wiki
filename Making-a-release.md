@@ -16,6 +16,8 @@ Copy this code of this page into an issue to get checkboxes.
 ## Core
 
 - [x] Merge the PR into the `develop` branch
+- [ ] In `tests` repo, make a `main` branch and merge in `develop`.
+- [ ] reference `main` tests repo in `develop` branch.
 - [x] Create a PR from `develop` to `master` - make sure all tests pass
 - [ ] Merge `develop` into `master`
 - [ ] Make sure docker version builds with the new master branch
@@ -44,47 +46,38 @@ Copy this code of this page into an issue to get checkboxes.
 
 ## Docs
 
-- [ ] Check out develop branch link.
-- [ ] Compare docs/content repo against ./docs/contents in core.
-- [ ] Update the docs by regenerating openapi doc and hugo website
-- [ ] Push develop branch and make a PR against main
-- [ ] Merge develop to master
-- [ ] Tag and Release main
-- [ ] Check in discord that the build succeeded.
-- [ ] Merge main back in to develop. Check the branches agree on GitHub.
-- [ ] Make the release
+- [ ] There is only one branch: `main`. Check it out and pull.
+- [ ] Run `make -j 12 && make generate` in core repo.
+- [ ] Compare ./trueblocks-docs/content against ./trueblocks-core/docs/contents.
+- [ ] Push 'main'. It should update the website after linting and link checking.
+- [ ] Tag and make the same Release name
 
-## Explorer
+## Browse
 
-- [ ] Update to use the new SDK
-- [ ] Make sure it works by opening a few addresses
-- [ ] Merge develop to master
-- [ ] Tag and Release
-- [ ] Make the release
+- [ ] WORK IN PROGRESS - PLEASE DISREGARD
+- [x] Update to use the new SDK
+- [x] Make sure it works by opening a few addresses
+- [x] Merge develop to master
+- [x] Tag and Release
+- [x] Make the release
 
 ## Docker / dAppNode
 
-- [ ] Update to use the new release of core (make update-1 and edit the version)
-- [ ] Build locally (make build)
-- [ ] Publish the image to docker (make publish)
-- [ ] Update to use the new docker release (make update-2 and edit the version)
-- [ ] Stand up docker compose -f docker-compose.yml -f docker-compose.local.yml up 
+- [ ] Tagging main of the core repo should automatically publish to docker hub
+- [ ] Edit the versions requested in the `./script` folder of docker repo.
+- [ ] Test locally with `docker-compose -f docker-compose.yml -f docker-compose.local.yml up`
 - [ ] Test locally ./scripts/chifra.sh blocks 12
-- [ ] Build locally (make build) (again? do it twice?)
-- [ ] Publish the image to docker (make publish)
 - [ ] Use the image in docker-compose.yaml (search for UPDATE_DOCKER_BUILD_VERSION)
-- [ ] Merge develop to master
-- [ ] Tag and Release
-- [ ] Make the release
+- [ ] Push, tag and make a release
 
 ## Repos
 
 - [ ] trueblocks-core
 - [ ] trueblocks-docs
-- [ ] trueblocks-sdk
-- [ ] trueblocks-explorer
 - [ ] trueblocks-docker
-- [ ] trueblocks-unchained
-- [ ] trueblocks-sen
-- [ ] trueblocks-snap
-- [ ] trueblocks-stack
+- [ ] trueblocks-tests
+- [ ] ~trueblocks-explorer~
+- [ ] ~trueblocks-unchained~
+- [ ] ~trueblocks-sen~
+- [ ] ~trueblocks-snap~
+- [ ] ~trueblocks-stack~
