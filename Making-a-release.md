@@ -5,7 +5,7 @@ Copy this code of this page into an issue to get checkboxes.
 - [x] Review and close as many open bugs as possible
 - [x] Update VERSION file
 - [x] Consider upgrading GoLang version (search for `Go Version`)
-- [ ] Run go mod tidy and go work sync
+- [ ] Run `../scripts/go-work-sync.sh` and `../scripts/go-mod-tidy.sh`
 - [ ] Rerun all tests locally until they pass
 - [ ] Push to a PR from develop (use --force) until it passes remote tests
 - [ ] update CHANGES.md and (if needed) MIGRATION.md (choose a Short Name)
