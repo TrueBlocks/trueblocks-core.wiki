@@ -2,9 +2,9 @@ Copy this code of this page into an issue to get checkboxes.
 
 ## Prepare
 
-- [ ] Review and close as many open bugs as possible
-- [ ] Update the version.cpp file to new version
-- [ ] Consider upgrading GoLang version (search for `Go Version`)
+- [x] Review and close as many open bugs as possible
+- [x] Update VERSION file
+- [x] Consider upgrading GoLang version (search for `Go Version`)
 - [ ] Run go mod tidy and go work sync
 - [ ] Rerun all tests locally until they pass
 - [ ] Push to a PR from develop (use --force) until it passes remote tests
