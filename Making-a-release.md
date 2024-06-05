@@ -26,7 +26,7 @@ Copy this code of this page into an issue to get checkboxes.
 
 ## Make a release (use Release Name - Short Name for title)
 
-- [ ] Choose a release name (see Milestone / Release Names)
+- [ ] Choose a release name (see Milestone / Release Names - https://github.com/TrueBlocks/trueblocks-manage/issues/85)
 - [ ] Notes should include thank you to anyone who made a PR
 - [ ] Notes should include a list of closed and opened bugs
 
