@@ -16,7 +16,7 @@ Copy this code of this page into an issue to get checkboxes.
 ## Core
 
 - [x] Merge the PR into the `develop` branch
-- [ ] In `tests` repo, make a `main` branch and merge in `develop`.
+- [ ] In `tests` repo, make a `main` branch and then `git merge develop`.
 - [ ] reference `main` tests repo in `develop` branch.
 - [x] Create a PR from `develop` to `master` - make sure all tests pass
 - [ ] Merge `develop` into `master`
