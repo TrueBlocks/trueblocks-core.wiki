@@ -1,44 +1,150 @@
-### Table of Contents
+# How to Pin Chunk Manifests
 
-- [Update the index to the latest block](#update-the-index-to-the-latest-block)
-- [Pin the chunks to both IPFS and Pinata](#pin-the-chunks-to-both-ipfs-and-pinata)
-- [Update the `manifest.json` file](#update-the-manifestjson-file)
-- [Publish the `manifest.json` to the smart contract](#publish-the-manifestjson-to-the-smart-contract)
+Instructions for pinning chunk manifests to IPFS and Pinata.
 
-### Update the index to the latest block
+## Prepare the environment
 
-- Run `chifra scrape`, or
-- Copy the index from another machine (using `get_index`, for example)
+Export the default chain (or use `--chain chain` in the following commands).
 
-### Pin the chunks to both IPFS and Pinata
+```bash
+export TB_SETTINGS_DEFAULTCHAIN=chain
+```
 
-- [ ] Start the IPFSs daemon in one window. Work in another.
-- [ ] Run `chifra chunks manifest | cut -f1 | cut -f2 -d'-'`. This will show the `$lastIndexBlock` found in the manifest.
-- [ ] Subtract a few blocks (to avoid off-by-one) `$lastIndexBlock -= 10`.
-- [ ] **Note:** `$lastIndexBlock` will snap back to the start of the previous chunk.
-- [ ] Run `chifra chunks index --check` until everything passes (do not proceed otherwise).
-- [ ] Run `echo no | TB_CHUNKS_PINFIRSTBLOCK=$lastIndexBlock chifra chunks manifest --chain <chain> --pin --remote --sleep 1 --deep`.
-  - The `echo no` disables the check that would happen otherwise.
-  - `--deep` causes each chunk to be pinned. Without `--deep`, only the manifest and timestamps are pinned.
-  - Without `--remote`, the chunks will only be pinned to the local IPFS daemon. `--sleep` is required to avoid rate limiting.
-- [ ] The above will write the new manifest to a temporary folder. Check it against the existing manifest.
-- [ ] Check the manifest. Do not proceed unless it's accurate.
+## Update the index to the latest block
 
-### Update the `manifest.json` file
+Either catch up to the tip of the chain with
 
-- [ ] Run `chifra chunks manifest`. This should report the old latest manifest record (`$lastIndexBlock`).
-- [ ] Run `chifra chunks manifest --remote`. This should report the same `$lastIndexBlock` from the smart contract.
-- [ ] Run `echo no | TB_CHUNKS_PINFIRSTBLOCK= chifra chunks manifest --chain <chain> --pin --remote --rewrite`.
-- [ ] **Note:** We do not include `--deep` here, so it only takes a few seconds. That's why we can start at zero.
-- [ ] The above will overwrite the manifest in the `unchained` index folder. Check it against the previous manifest.
-- [ ] Check that both the manifest and the ts.bin files are pinned. The CIDs will be shown on the console.
+```bash
+chifra scrape
+```
 
-### Publish the `manifest.json` to the smart contract
+or copy the index from somewhere else using
 
-- [ ] Run `chifra chunks manifest`. It should report new `$lastIndexBlock`.
-- [ ] Run `chifra chunks manifest --remote`. It should report the previous `$lastIndexBlock`.
-- [ ] Publish to the smart contract with `chifra chunks manifest --chain <chain> --publish`. (Doesn't work - do it by hand.)
-- [ ] **Note:** The `--publish` flag is not yet implemented. Do it by hand.
-- [ ] Check everything:
-  - `chifra init all --chain <chain>`
-  - `chifra chunks index --check`.
+```bash
+# first...
+cd ~/Data/trueblocks/v1.0.0/unchained/ && code **/get_index.sh ; cd -
+# then...
+cd ~/Data/trueblocks/v1.0.0/unchained/ && ./get_index.sh ; cd -
+```
+
+## Pin the chunks to both IPFS and Pinata
+
+Make sure the index passes checks. (*Note: this may fail if there is no published manifest.*)
+
+```bash
+chifra chunks index --check
+```
+
+Find the latest block in the manifest (`$lastBlock`). (*Note: it may be zero.*)
+
+```bash
+chifra chunks manifest | tail -1 | cut -f1 | cut -f2 -d'-' | sed 's/^0*//'
+```
+
+Subtract one from the latest block to ensure no off-by-one errors. Tell the next processes where to start pinning...
+
+```bash
+export TB_CHUNKS_PINFIRSTBLOCK=[$lastBlock]   # adjust for your shell
+```
+
+Start the IPFS daemon in a new shell.
+
+```bash
+ipfs daemon
+```
+
+Pin all chunks (`--deep`) to both local daemon and Pinata (`--remote`). Sleep to avoid rate limiting.
+
+```bash
+echo no | chifra chunks manifest --pin --deep --remote --sleep 1 
+```
+
+*The `echo no` disables the check that would happen otherwise.*
+
+The above writes the new manifest to a temporary folder (check report at end of the processing). Double check the new manifest against the existing manifest. Nothing should have changed other than new records added.
+
+## Update the `manifest.json` file
+
+Report on the latest **LOCAL** manifest record
+
+```bash
+chifra chunks manifest
+```
+
+Report on the latest **REMOTE** manifest record
+
+```bash
+chifra chunks manifest --remote
+```
+
+Bring the local manifest up to date with the local index files
+
+```bash
+echo no | chifra chunks manifest --pin --remote --rewrite
+```
+
+*Note: Do not include `--deep` here. The above overwrites the local manifest. CIDs are shown on the console. Both of the above two commands should report the same index chunks.*
+
+## Publish the `manifest.json` to the smart contract
+
+Eventually
+
+```bash
+chifra chunks index --publish
+```
+
+which must run `--pin` first and produce two CIDs (for `chain` and `chain-ts` -- and maybe `chain-names`, etc.).
+
+But until then:
+
+- Use EtherScan to publish to the smart contract.
+
+## Check your work
+
+```bash
+chifra init all --chain chain
+
+chifra chunks index --check --chain chain
+```
+
+<hr>
+
+## Control+C to stop an upload
+
+It's okay to hit Control+C to stop a pinning session. The manifest is written to its destination at the end of each loop, so it's always up to date.
+
+Also, this command:
+
+```bash
+chifra chunks manifest --pin --rewrite --remote --chain chain
+```
+
+will basically "freshen." Any chunks that are not in the manifest will be pinned.
+
+## Producing the `manifest.json` file
+
+To produce a complete version of the `manifest.json` file, start `ipfs` and then run the following command:
+
+```bash
+chifra chunks manifest --pin --deep --remote --rewrite
+```
+
+## Correcting a single chunk
+
+***THIS IS NOT YET TESTED***
+
+Not sure if this works, but you should be able to export two variables and re-run with `--deep` to post a single chunk to Pinata and this should update the manifest (but this is not clear).
+
+```bash
+export TB_CHUNKS_PINFIRSTBLOCK=block
+export TB_CHUNKS_PINLASTBLOCK=block
+echo no | chifra chunks manifest --pin --deep --remote --sleep 1
+```
+
+If updating the manifest doesn't work, you can run without `--remote` and `--rewrite` to update the local manifest and then run the `--publish` command.
+
+```bash
+echo no | chifra chunks manifest --pin --deep --sleep 1
+chifra chunks manifest --pin --rewrite
+chifra chunks index --publish
+```
