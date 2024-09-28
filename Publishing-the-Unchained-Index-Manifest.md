@@ -1,3 +1,5 @@
+Before doing anything else, just try `chifra chunks manifest --chain <chain> --pin --rewrite --remote` (after starting IPFS). It should just "do the right thing."
+
 # How to Pin Chunk Manifests
 
 Instructions for pinning chunk manifests to IPFS and Pinata.
