@@ -3,7 +3,7 @@ Copy this code of this page into an issue to get checkboxes.
 ## Prepare
 
 - [x] Consider upgrading Go version (search for `Go Version`)
-  - `code (cat x | xargs grep "Go Version" 2>/dev/null | cut -f1 -d: | sort -u)`
+  - `code (find .. -type f 2>/dev/null | xargs grep "Go Version" 2>/dev/null | cut -f1 -d: | sort -u)`
 - [x] Close as many issues as possible
 - [x] Review TODO list items
 - [x] Run `../scripts/go-work-sync.sh` and `../scripts/go-mod-tidy.sh`
