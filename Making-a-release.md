@@ -6,8 +6,10 @@ Copy this code of this page into an issue to get checkboxes.
   - `code (find .. -type f 2>/dev/null | xargs grep "Go Version" 2>/dev/null | cut -f1 -d: | sort -u)`
 - [x] Close as many issues as possible
 - [x] Review TODO list items
+- [x] Merge all code into `main` branches of the submodules (leaving only develop and main in submodules).
 - [x] Run `../scripts/go-work-sync.sh` and `../scripts/go-mod-tidy.sh`
-- [x] Update `VERSION` file, auto generate code
+- [x] Push all changes in all branches of submodules
+- [x] Update `VERSION` file, auto generate code, re-run tests (in develop branch)
 - [x] Run all tests locally until all pass, merge into `develop`
 - [x] Push and merge into `develop`
 - [x] (in develop) Update `CHANGES.md` and (if needed) `MIGRATION.md`
@@ -15,14 +17,14 @@ Copy this code of this page into an issue to get checkboxes.
 
 ## Merge to Master
 
-- [x] In `tests` repo, make a `master` branch and then `git merge develop`
-- [x] Reference `master` tests repo in `develop` branch
+- [x] Make sure all submodules are at main
 - [x] Create a PR from `develop` to `master` - make sure all tests pass
 - [x] Merge `develop` into `master`
 - [x] Make sure docker version builds with the new master branch
 - [x] Tag the new master (see "Tagging" below)
-- [x] The above will cause the docker version to publish to DockerHub - check results
-- [x] Check GitHub to see that `develop` is up to date with `master`
+- [x] Check that the docker version built (the tagging should kick it off)
+- [x] Check that the docs updated (the tags should kick it off)
+- [x] Merge master back into develop (to keep them in sync)
 - [x] Check that docker hub built. Update the scripts in docker/scripts that need to reference new version.
 - [x] Remove any un-needed branches
 
