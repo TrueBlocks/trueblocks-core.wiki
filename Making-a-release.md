@@ -9,10 +9,9 @@ Copy this code of this page into an issue to get checkboxes.
 - [x] Run `../scripts/go-work-sync.sh` and `../scripts/go-mod-tidy.sh`
 - [x] Update `VERSION` file, auto generate code
 - [x] Run all tests locally until all pass, merge into `develop`
-- [x] Push `develop` branch of `trueblocks-tests` repo
-- [x] Update `CHANGES.md` and (if needed) `MIGRATION.md`
+- [x] Push and merge into `develop`
+- [x] (in develop) Update `CHANGES.md` and (if needed) `MIGRATION.md`
 - [x] Find release name: https://github.com/TrueBlocks/trueblocks-manage/issues/85
-  - v3.0.0-release Greene - GoLang SDK Alpha
 
 ## Merge to Master
 
